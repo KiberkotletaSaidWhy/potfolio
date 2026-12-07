@@ -24,8 +24,14 @@ document.documentElement.dataset.theme=t})();
 
 <main id="top">
   <section class="hero">
-    <h1 id="name"></h1>
-    <p id="tagline"></p>
+    <div class="hero-text">
+      <h1 id="name"></h1>
+      <p id="tagline"></p>
+    </div>
+    <button class="hero-art" id="heroArt" type="button" hidden>
+      <img id="heroImg" alt="" fetchpriority="high">
+      <span id="heroCap"></span>
+    </button>
   </section>
 
   <section id="works">
@@ -42,19 +48,21 @@ document.documentElement.dataset.theme=t})();
 
 <footer><span id="copy"></span></footer>
 
-<div class="lb" id="lb" hidden>
-  <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">&times;</button>
-  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущая">&#8249;</button>
-  <button class="lb-btn lb-next" id="lbNext" aria-label="Следующая">&#8250;</button>
+<dialog class="lb" id="lb" aria-label="Просмотр работы">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Закрыть">&times;</button>
   <figure class="lb-fig" id="lbFig">
-    <img id="lbImg" alt="">
+    <div class="lb-stage">
+      <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Предыдущая">&#8249;</button>
+      <img id="lbImg" alt="">
+      <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Следующая">&#8250;</button>
+    </div>
     <figcaption>
       <h3 id="lbTitle"></h3>
       <p class="lb-meta" id="lbMeta"></p>
       <p id="lbDesc"></p>
     </figcaption>
   </figure>
-</div>
+</dialog>
 
 <script src="scripts/main.js"></script>
 </body>
